@@ -75,6 +75,9 @@
 		</relationship>
 	</object>
 	<object class="EventMixerMaster" id="{95083f77-7bf6-415e-98cb-ce0b16b04c86}">
+		<property name="volume">
+			<value>1</value>
+		</property>
 		<relationship name="effectChain">
 			<destination>{c9fd22fb-8fd5-477a-aa69-27f012a5e6a3}</destination>
 		</relationship>
@@ -110,7 +113,7 @@
 			<value>2.20000005</value>
 		</property>
 		<relationship name="modulators">
-			<destination>{d19156d0-413c-4c4a-a7ca-ea3d9da0c3ac}</destination>
+			<destination>{5a7d1ce6-c965-4938-b2e0-ca5b1d98f456}</destination>
 		</relationship>
 		<relationship name="audioFile">
 			<destination>{2f917a0a-7faf-4932-8cef-ec62ce6de225}</destination>
@@ -118,12 +121,12 @@
 	</object>
 	<object class="MixerBusFader" id="{1c9d6c87-627a-4902-9e04-c3cc4131c88f}" />
 	<object class="MixerBusFader" id="{453f2303-f2c5-457d-9e42-b3217de810b4}" />
-	<object class="RandomizerModulator" id="{d19156d0-413c-4c4a-a7ca-ea3d9da0c3ac}">
+	<object class="RandomizerModulator" id="{5a7d1ce6-c965-4938-b2e0-ca5b1d98f456}">
 		<property name="nameOfPropertyBeingModulated">
 			<value>pitch</value>
 		</property>
 		<property name="amount">
-			<value>13.5</value>
+			<value>9</value>
 		</property>
 	</object>
 </objects>
