@@ -53,7 +53,6 @@ public class Player : MonoBehaviour
         // Toggle gameplayactive var on camera to adjust joystick sens for camera
         playerCamera.isGamepadActive = Gamepad.current != null;
 
-<<<<<<< HEAD
         // Initialize timings at default negative
         InputTimings = new InputTiming()
         {
@@ -62,8 +61,6 @@ public class Player : MonoBehaviour
             JumpTiming = -1.0f
         };
 
-=======
->>>>>>> allister/UIandRebinds
         // This throws an null ref - should automatically swap the sensitivity modifier in PlayerCamera.cs
         // Figure out why and fix it, cause this inside the update loop would work much better than one check at start
         //playerCamera.isGamepadActive = input.Look.activeControl.device is not Mouse;
@@ -96,15 +93,8 @@ public class Player : MonoBehaviour
 
         if (disableMovement)
             return;
-<<<<<<< HEAD
-        
-        
-        PlayerInputActions.GameplayActions input = _inputActions.Gameplay;
-=======
-
 
         var input = _inputActions.Gameplay;
->>>>>>> allister/UIandRebinds
         float deltaTime = Time.deltaTime;
 
 
