@@ -26,10 +26,12 @@ public class CurrentSettings : MonoBehaviour
     public bool isOpen = false;
     public GameObject saveButton;
 
-    //public GameObject lineButtons;
-
     private bool _toggle = false;
- 
+
+    public Toggle xTog;
+    public Toggle yTog;
+    public bool xYes = false;
+    public bool yYes = false;
 
     public SettingsState sett = new SettingsState();
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -41,8 +43,6 @@ public class CurrentSettings : MonoBehaviour
         sett.cameraSensitivity = 0.2f;
         
         obMenu.SetActive(false);
-       // saveButton.SetActive(false);
-        //lineButtons.SetActive(false);
 
         sett.masterVolume = 1.0f;
         mVol.value = 1.0f;
@@ -63,7 +63,29 @@ public class CurrentSettings : MonoBehaviour
         LoadJSON(sett);
         Menu();
         EscapeMenu();
+        InvertToggle();
+    }
 
+    public void InvertToggle()
+    {
+        //there's 100% a better way to do this however my meds haven't kicked in
+        if (xTog.isOn)
+        {
+            xYes = true;
+        }
+        else if (!xTog.isOn)
+        {
+            xYes = false;
+        }
+
+        if (yTog.isOn)
+        {
+            yYes = true;
+        }
+        else if (!yTog.isOn)
+        {
+            yYes = false;
+        }
     }
 
     public void ToggleIsOpen()
@@ -93,52 +115,13 @@ public class CurrentSettings : MonoBehaviour
         }
     }
 
-    //this should be done with enums tbh
-  /*  public void Controls()
-    {
-        obMenu.SetActive(true);
-        auMenu.SetActive(false);
-        viMenu.SetActive(false);
-        HUDMenu.SetActive(false);
-    }
-
-    public void Audio()
-    {
-        obMenu.SetActive(false);
-        auMenu.SetActive(true);
-        viMenu.SetActive(false);
-        HUDMenu.SetActive(false);
-    }
-
-    public void Visual()
-    {
-        obMenu.SetActive(false);
-        auMenu.SetActive(false);
-        viMenu.SetActive(true);
-        HUDMenu.SetActive(false);
-    }
-
-    public void HUD()
-    {
-        obMenu.SetActive(false);
-        auMenu.SetActive(false);
-        viMenu.SetActive(false);
-        HUDMenu.SetActive(true);
-    } */
-
     public void SaveButton()
     {
         SaveJSON(sett);
         isOpen = false;
         
         obMenu.SetActive(isOpen);
-        /*
-        auMenu.SetActive(isOpen);
-        viMenu.SetActive(isOpen);
-        HUDMenu.SetActive(isOpen);
-        */
-        //saveButton.SetActive(isOpen);
-        //lineButtons.SetActive(isOpen);
+
     }
 
     public void SaveJSON(SettingsState setti)
@@ -163,8 +146,6 @@ public class CurrentSettings : MonoBehaviour
         
         isOpen = !isOpen;
         obMenu.SetActive(isOpen);
-        //saveButton.SetActive(isOpen);
-        //lineButtons.SetActive(isOpen);
         
         
         _toggle = false;
@@ -176,8 +157,6 @@ public class CurrentSettings : MonoBehaviour
         {
             isOpen = !isOpen;
             obMenu.SetActive(isOpen);
-            //saveButton.SetActive(isOpen);
-            //lineButtons.SetActive(isOpen);
         }
     }
 }

@@ -382,7 +382,18 @@
                 {
                     "name": "",
                     "id": "4446d7b4-832e-43b1-a4e4-d0a8aaf9580d",
-                    "path": "<Keyboard>/o",
+                    "path": "<Keyboard>/backquote",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Toggle Menu",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "93c230b7-b99b-4a5d-918d-6711f22e740a",
+                    "path": "<Gamepad>/start",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
