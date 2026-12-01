@@ -38,8 +38,8 @@ public class PlayerNoises : MonoBehaviour
         interact = InputSystem.actions.FindAction("Interact");
         slide = InputSystem.actions.FindAction("Crouch");
         playerState = FMODUnity.RuntimeManager.CreateInstance(footsteps);
-       // instance = FMODUnity.RuntimeManager.CreateInstance(bgMusic);
-       // instance.start();
+        instance = FMODUnity.RuntimeManager.CreateInstance(bgMusic);
+        instance.start();
     }
     void OnDestroy()
     {

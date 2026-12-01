@@ -6428,7 +6428,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 633, y: 0}
-  m_SizeDelta: {x: 200, y: 50}
+  m_SizeDelta: {x: 250, y: 80}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2350207269924918248
 CanvasRenderer:
@@ -6519,18 +6519,27 @@ MonoBehaviour:
   m_MultiSelect: 0
   m_Options:
     m_Options:
-    - m_Text: Option A
+    - m_Text: Orbitron (Default)
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
-    - m_Text: Option B
-      m_Image: {fileID: 0}
-      m_Color: {r: 1, g: 1, b: 1, a: 1}
-    - m_Text: Option C
+    - m_Text: Atikinson Hyperlegible
       m_Image: {fileID: 0}
       m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_OnValueChanged:
     m_PersistentCalls:
-      m_Calls: []
+      m_Calls:
+      - m_Target: {fileID: 4616339268497884774}
+        m_TargetAssemblyTypeName: FontUpdater, Assembly-CSharp
+        m_MethodName: FontChanger
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
   m_AlphaFadeSpeed: 0.15
 --- !u!1 &3191162539693602132
 GameObject:
@@ -15000,6 +15009,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5450723685660552806}
   - component: {fileID: 8408995766854271041}
+  - component: {fileID: 4616339268497884774}
   m_Layer: 0
   m_Name: RebindHandler
   m_TagString: Untagged
@@ -15055,6 +15065,71 @@ MonoBehaviour:
     m_Asset: {fileID: 0}
     m_Actions: []
     m_Bindings: []
+--- !u!114 &4616339268497884774
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7030761617795423407}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e8376d7cf3ec4b49bb884ed8aceefc8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FontUpdater
+  regularText:
+  - {fileID: 1408687145100865255}
+  - {fileID: 5821378566283305237}
+  - {fileID: 2189084157161027529}
+  - {fileID: 6397341936745787711}
+  - {fileID: 6135808382315454668}
+  - {fileID: 1883064751291062965}
+  - {fileID: 6483868817821533266}
+  - {fileID: 6980918975392203829}
+  - {fileID: 8925017857492082059}
+  - {fileID: 8829123491939445496}
+  - {fileID: 4473528274312021024}
+  - {fileID: 833954980513115918}
+  - {fileID: 3848188494840484003}
+  - {fileID: 521324770605927932}
+  - {fileID: 234555849879103504}
+  - {fileID: 4500442736848118668}
+  - {fileID: 4923251487001868926}
+  - {fileID: 7346406551242797127}
+  - {fileID: 3396340868409169642}
+  - {fileID: 6590611459504369282}
+  - {fileID: 930397932264885845}
+  - {fileID: 2851975963377330835}
+  - {fileID: 4885366006677842212}
+  - {fileID: 3431126290104163178}
+  - {fileID: 315251025188732261}
+  - {fileID: 6027289384516590005}
+  - {fileID: 3462903873336571969}
+  - {fileID: 7988750596395024490}
+  - {fileID: 5236497458098486030}
+  - {fileID: 304945031571318999}
+  - {fileID: 3419319602059698406}
+  - {fileID: 7169428545576019649}
+  - {fileID: 2675908943882281135}
+  - {fileID: 113273315414472847}
+  - {fileID: 260625859753484063}
+  - {fileID: 6066437580212841947}
+  - {fileID: 6402176257819612786}
+  - {fileID: 424975233726270728}
+  - {fileID: 6887175743739354006}
+  - {fileID: 4447675281203245869}
+  - {fileID: 244623497183543553}
+  - {fileID: 8033758955809941649}
+  - {fileID: 5955024435684434367}
+  - {fileID: 3057260234236335044}
+  - {fileID: 8821355335661629986}
+  - {fileID: 2197826109992995835}
+  - {fileID: 6681726630807007058}
+  - {fileID: 6297357756682960738}
+  - {fileID: 6256463178561336803}
+  space: {fileID: 11400000, guid: e33a0869cd694a64bab65f41d1386246, type: 2}
+  atkinHyp: {fileID: 11400000, guid: 0bcc9a71cc9f0b2488e59bed1af3d482, type: 2}
+  fontSelect: {fileID: 6363423180321232472}
 --- !u!1 &7075396976873564525
 GameObject:
   m_ObjectHideFlags: 0
@@ -19142,7 +19217,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Option A
+  m_text: Orbitron (Default)
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: bec21bea7bb60a049958dc653d2366de, type: 2}
   m_sharedMaterial: {fileID: -3789536410531934667, guid: bec21bea7bb60a049958dc653d2366de, type: 2}
