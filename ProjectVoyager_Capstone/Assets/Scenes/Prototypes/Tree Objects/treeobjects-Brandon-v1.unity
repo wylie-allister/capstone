@@ -12731,7 +12731,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1338697568057467995, guid: ef75eda57237b414e9d6ef4b686417e3, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1480704060874874570, guid: ef75eda57237b414e9d6ef4b686417e3, type: 3}
       propertyPath: colorPrecision
@@ -12748,7 +12748,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 1338697568057467995, guid: ef75eda57237b414e9d6ef4b686417e3, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2143817439}
   m_SourcePrefab: {fileID: 100100000, guid: ef75eda57237b414e9d6ef4b686417e3, type: 3}
 --- !u!1001 &353123263
 PrefabInstance:
@@ -19954,6 +19957,10 @@ PrefabInstance:
       propertyPath: triggerLayer.m_Bits
       value: 1048576
       objectReference: {fileID: 0}
+    - target: {fileID: 5834244066087921406, guid: 150e26ea854129849b4d94419ee44e3a, type: 3}
+      propertyPath: dashEffectController
+      value: 
+      objectReference: {fileID: 2143817439}
     - target: {fileID: 5834244066087921406, guid: 150e26ea854129849b4d94419ee44e3a, type: 3}
       propertyPath: instructionLayer.m_Bits
       value: 256
@@ -41423,7 +41430,7 @@ MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1480704060874874570, guid: ef75eda57237b414e9d6ef4b686417e3, type: 3}
   m_PrefabInstance: {fileID: 350448029}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 2143817434}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c4ca8b8996ce5cb49bb6503323a8ed34, type: 3}
@@ -41434,6 +41441,27 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8644673285442261254, guid: fac8398f3d6c6344f9ed29f074a1714a, type: 3}
   m_PrefabInstance: {fileID: 981111073}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2143817434 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1338697568057467995, guid: ef75eda57237b414e9d6ef4b686417e3, type: 3}
+  m_PrefabInstance: {fileID: 350448029}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &2143817439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2143817434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 985e3e7132da4384d86f0b91774b85f0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DashEffectController
+  startContrast: 0.7
+  defaultContrast: 50
+  duration: 0.2
+  dashMat: {fileID: 2100000, guid: ad22afcf2b17bd645ae68e7adda566ff, type: 2}
 --- !u!1001 &960248500472365269
 PrefabInstance:
   m_ObjectHideFlags: 0

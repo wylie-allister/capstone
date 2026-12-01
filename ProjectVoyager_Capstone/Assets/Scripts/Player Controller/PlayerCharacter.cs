@@ -114,6 +114,8 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
     public Vector3 PlayerVelocity;
     [SerializeField] private bool _toggleDebugBoxes = false;
 
+    [SerializeField] private DashEffectController dashEffectController;
+
     private CharacterState _state;
     private CharacterState _tempState;
     private CharacterState _lastState;  
@@ -460,6 +462,8 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
             _requestedCrouch = false;
             _requestedCrouchInAir = false;
             motor.ForceUnground(time:0f);
+            
+            dashEffectController.TriggerContrast();
             
             float currentForwardSpeed = Vector3.Dot(currentVelocity, motor.CharacterForward);
             float targetForwardSpeed = Mathf.Max(currentForwardSpeed, dashForce);
