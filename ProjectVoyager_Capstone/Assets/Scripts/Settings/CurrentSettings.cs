@@ -2,27 +2,36 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using UnityEngine.UIElements.Experimental;
 
 public class CurrentSettings : MonoBehaviour
 {
     InputAction save;
     InputAction toggleMenu;
+    InputAction esc;
+
     public Slider camSens;
     public Slider mVol;
-    public string json;
+    public string json; 
     public GameObject obMenu;
+
+    public GameObject genMenu;
     public GameObject auMenu;
     public GameObject viMenu;
     public GameObject HUDMenu;
-    
+    public GameObject rbMenu;
+
+    public FMODUnity.EventReference escape;
 
     public bool isOpen = false;
     public GameObject saveButton;
 
-    public GameObject lineButtons;
-
     private bool _toggle = false;
- 
+
+    public Toggle xTog;
+    public Toggle yTog;
+    public bool xYes = false;
+    public bool yYes = false;
 
     public SettingsState sett = new SettingsState();
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -30,70 +39,89 @@ public class CurrentSettings : MonoBehaviour
     {
         save = InputSystem.actions.FindAction("Save JSON");
         toggleMenu = InputSystem.actions.FindAction("Toggle Menu");
-        sett.cameraSensitivity = 0.1f;
+        esc = InputSystem.actions.FindAction("Escape");
+        sett.cameraSensitivity = 0.2f;
         
         obMenu.SetActive(false);
-        saveButton.SetActive(false);
-        lineButtons.SetActive(false);
+
+        sett.masterVolume = 1.0f;
+        mVol.value = 1.0f;
+        camSens.value = 0.2f;
 
     }
 
     // Update is called once per frame
     void Update()
     {
-            //sett.cameraSensitivity = 0.2f;
+        //sett.cameraSensitivity = 0.2f;
 
+       
         if (save.IsPressed())
         {
             SaveJSON(sett);
         }
         LoadJSON(sett);
         Menu();
+        EscapeMenu();
+        InvertToggle();
     }
 
-    //this should be done with enums tbh
-    public void Controls()
+    public void InvertToggle()
     {
-        obMenu.SetActive(true);
-        auMenu.SetActive(false);
-        viMenu.SetActive(false);
-        HUDMenu.SetActive(false);
+        //there's 100% a better way to do this however my meds haven't kicked in
+        if (xTog.isOn)
+        {
+            xYes = true;
+        }
+        else if (!xTog.isOn)
+        {
+            xYes = false;
+        }
+
+        if (yTog.isOn)
+        {
+            yYes = true;
+        }
+        else if (!yTog.isOn)
+        {
+            yYes = false;
+        }
     }
 
-    public void Audio()
+    public void ToggleIsOpen()
     {
-        obMenu.SetActive(false);
-        auMenu.SetActive(true);
-        viMenu.SetActive(false);
-        HUDMenu.SetActive(false);
+        isOpen = false;
     }
-
-    public void Visual()
+    public void EscapeMenu()
     {
-        obMenu.SetActive(false);
-        auMenu.SetActive(false);
-        viMenu.SetActive(true);
-        HUDMenu.SetActive(false);
-    }
 
-    public void HUD()
-    {
-        obMenu.SetActive(false);
-        auMenu.SetActive(false);
-        viMenu.SetActive(false);
-        HUDMenu.SetActive(true);
+        if (esc.WasPressedThisFrame() && !rbMenu.activeSelf && isOpen)
+        {
+            FMODUnity.RuntimeManager.PlayOneShot(escape);
+            genMenu.SetActive(false);
+            auMenu.SetActive(false); 
+            viMenu.SetActive(false);
+            HUDMenu.SetActive(false);
+            obMenu.SetActive(true);
+        }
+
+
+
+        if (esc.WasPressedThisFrame() && rbMenu.activeSelf)
+        {
+            FMODUnity.RuntimeManager.PlayOneShot(escape);
+            genMenu.SetActive(true);
+            rbMenu.SetActive(false);
+        }
     }
 
     public void SaveButton()
     {
         SaveJSON(sett);
         isOpen = false;
+        
         obMenu.SetActive(isOpen);
-        auMenu.SetActive(isOpen);
-        viMenu.SetActive(isOpen);
-        HUDMenu.SetActive(isOpen);
-        saveButton.SetActive(isOpen);
-        lineButtons.SetActive(isOpen);
+
     }
 
     public void SaveJSON(SettingsState setti)
@@ -118,8 +146,6 @@ public class CurrentSettings : MonoBehaviour
         
         isOpen = !isOpen;
         obMenu.SetActive(isOpen);
-        saveButton.SetActive(isOpen);
-        lineButtons.SetActive(isOpen);
         
         
         _toggle = false;
@@ -131,8 +157,6 @@ public class CurrentSettings : MonoBehaviour
         {
             isOpen = !isOpen;
             obMenu.SetActive(isOpen);
-            saveButton.SetActive(isOpen);
-            lineButtons.SetActive(isOpen);
         }
     }
 }

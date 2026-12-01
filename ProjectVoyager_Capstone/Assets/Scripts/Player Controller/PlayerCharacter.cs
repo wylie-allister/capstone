@@ -1,6 +1,6 @@
 using UnityEngine;
 using KinematicCharacterController;
-using UnityEditor.PackageManager;
+//using UnityEditor.PackageManager;
 
 // Types of chrouch input
 public enum CrouchInput
@@ -780,7 +780,10 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
                     MeshRenderer partRenderer = hit.GetComponentInChildren<MeshRenderer>();
 
                     if (partRenderer.enabled)
+                    {
                         collectablesCount++;
+                        pn.Spaceship();
+                    }
 
                     partRenderer.enabled = false;
                 }

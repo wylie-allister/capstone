@@ -1,3 +1,4 @@
+using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -20,8 +21,9 @@ public class PlayerCamera : MonoBehaviour
     public bool isGamepadActive = false;
     public float fov;
     private Camera _camera;
-    
-    
+
+    float curInputX;
+    float curInputY;
     public void Initialize(Transform target)
     {
         _camera = GetComponentInChildren<Camera>();
@@ -71,9 +73,28 @@ public class PlayerCamera : MonoBehaviour
         // This should probably be changed as I dont believe a direct increase in sensitivity is how this should
         // be handled but it works for right now :D -Brandon
         _currentSensitivity = isGamepadActive ? sensitivity * controllerSensitivityScalar : sensitivity;
-        
-        // Update euler angles with input
-        _eulerAngles += new Vector3(-input.Look.y, input.Look.x) * _currentSensitivity;
+
+        if (settings.xYes)
+        {
+            curInputX = -input.Look.x;
+        }
+        else
+        {
+            curInputX = input.Look.x;
+        }
+
+        if (settings.yYes)
+        {
+            curInputY = input.Look.y;
+        }
+        else
+        {
+            curInputY = -input.Look.y;
+        }
+
+            // Update euler angles with input
+            //modify this for camera inversion - allister to allister
+            _eulerAngles += new Vector3(curInputY, curInputX) * _currentSensitivity;
 
         // I think this is an alright way of doing this lmao
         // "The inner-machinations of eulerangles is an enigma" - Brandon
