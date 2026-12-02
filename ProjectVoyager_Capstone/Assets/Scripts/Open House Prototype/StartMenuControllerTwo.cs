@@ -14,6 +14,11 @@ public class StartMenuControllerTwo : MonoBehaviour
     [SerializeField] private CurrentSettings currentSettings;
     [SerializeField] private GameObject creditImage;
 
+    [SerializeField] private GameObject canvas1;
+    [SerializeField] private GameObject canvas2;
+    [SerializeField] private GameObject canvas3;
+    [SerializeField] private GameObject canvas4;
+
     [SerializeField] private SceneExitOverlay exitOverlay;
     
     private bool _toggleCredits = false;
@@ -95,8 +100,10 @@ public class StartMenuControllerTwo : MonoBehaviour
                         break;
                     case 1:
                         // REMOVED TEMPORARILY -*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*
-                        //currentSettings.ManualToggle();
-                        //_canSelect = true;
+                        ReenableCanvas();
+                        currentSettings.MenuForStarters();
+                        _canSelect = true;
+
                         break;
                     case 2:
                         _toggleCredits = false;
@@ -124,8 +131,12 @@ public class StartMenuControllerTwo : MonoBehaviour
             case 1:
                 // Open settings, pause menu input
                 // REMOVED TEMPORARILY -*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*
-                //currentSettings.ManualToggle();
-                //_canSelect = false;
+                currentSettings.ManualToggle();
+                _canSelect = false;
+                canvas1.SetActive(false);
+                canvas2.SetActive(false);
+                canvas3.SetActive(false);
+                canvas4.SetActive(false);
                 break;
             case 2:
                 _toggleCredits = true;
@@ -137,5 +148,15 @@ public class StartMenuControllerTwo : MonoBehaviour
                 break;
             
         }
+    }
+
+    public void ReenableCanvas()
+    {
+        canvas1.SetActive(true);
+        canvas2.SetActive(true);
+        canvas3.SetActive(true);
+        canvas4.SetActive(true);
+        canInput = true;
+        _canSelect = true;
     }
 }

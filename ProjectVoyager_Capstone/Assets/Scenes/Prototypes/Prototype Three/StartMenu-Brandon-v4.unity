@@ -802,17 +802,6 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
---- !u!114 &430477591 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8231031035860955442, guid: e5895e41837ac59439096db3e4d09be7, type: 3}
-  m_PrefabInstance: {fileID: 1231775833}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ccfa5fe060ab6bf43bbac98f3a84df58, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CurrentSettings
 --- !u!1 &445000092
 GameObject:
   m_ObjectHideFlags: 0
@@ -2561,8 +2550,12 @@ MonoBehaviour:
   moveAction: {fileID: 5456621149094125556, guid: 49175b4d38383674a93cd6be90a448e5, type: 3}
   selectAction: {fileID: -2226935665757672279, guid: 49175b4d38383674a93cd6be90a448e5, type: 3}
   backAction: {fileID: -1163459056026208266, guid: 49175b4d38383674a93cd6be90a448e5, type: 3}
-  currentSettings: {fileID: 430477591}
+  currentSettings: {fileID: 8231031037054835051}
   creditImage: {fileID: 520381048}
+  canvas1: {fileID: 26217908}
+  canvas2: {fileID: 712928958}
+  canvas3: {fileID: 3926407732549096998}
+  canvas4: {fileID: 756063898}
   exitOverlay: {fileID: 8788626219271274911}
   selectedFontSize: 65.02
 --- !u!1 &1185896945
@@ -3063,6 +3056,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -725
       objectReference: {fileID: 0}
+    - target: {fileID: 8231031035860955442, guid: e5895e41837ac59439096db3e4d09be7, type: 3}
+      propertyPath: smct
+      value: 
+      objectReference: {fileID: 1120569165}
     - target: {fileID: 9102022426231178328, guid: e5895e41837ac59439096db3e4d09be7, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -5152,6 +5149,17 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!114 &8231031037054835051 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8231031035860955442, guid: e5895e41837ac59439096db3e4d09be7, type: 3}
+  m_PrefabInstance: {fileID: 1231775833}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccfa5fe060ab6bf43bbac98f3a84df58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CurrentSettings
 --- !u!114 &8788626219271274910
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5219,6 +5227,6 @@ SceneRoots:
   - {fileID: 2130511969}
   - {fileID: 1338070214}
   - {fileID: 840102283184914437}
-  - {fileID: 1231775833}
   - {fileID: 1528086379}
+  - {fileID: 1231775833}
   - {fileID: 756063902}

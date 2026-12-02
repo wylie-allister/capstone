@@ -33,6 +33,7 @@ public class CurrentSettings : MonoBehaviour
     public bool xYes = false;
     public bool yYes = false;
 
+    public StartMenuControllerTwo smct;
     public SettingsState sett = new SettingsState();
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -121,6 +122,7 @@ public class CurrentSettings : MonoBehaviour
         isOpen = false;
         
         obMenu.SetActive(isOpen);
+        smct.ReenableCanvas();
 
     }
 
@@ -157,6 +159,13 @@ public class CurrentSettings : MonoBehaviour
         {
             isOpen = !isOpen;
             obMenu.SetActive(isOpen);
+            
         }
+    }
+
+    public void MenuForStarters()
+    {
+        isOpen = !isOpen;
+        obMenu.SetActive(isOpen);
     }
 }
