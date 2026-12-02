@@ -851,6 +851,7 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
     #if UNITY_EDITOR
     void OnGUI()
     {
+        /*
         if (!_toggleDebugBoxes)
             return;
         GUILayout.Box($"canSlide: {_canSlide}");
@@ -864,7 +865,7 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
                       $"wallRideTimer: {_wallrideTimer}\n" +
                       $"wallRideWalls: {_wallrideWallsPresent}\n" +
                       $"currentStance: {_state.Stance}");
-        
+        */
        // GUILayout.Box($"Character Input Debug\n $"Wallride: {_debuginput.WallRide}");
     }
     #endif

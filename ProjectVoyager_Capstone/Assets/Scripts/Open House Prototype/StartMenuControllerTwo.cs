@@ -94,8 +94,9 @@ public class StartMenuControllerTwo : MonoBehaviour
                     case 0:
                         break;
                     case 1:
-                        currentSettings.ManualToggle();
-                        _canSelect = true;
+                        // REMOVED TEMPORARILY -*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*
+                        //currentSettings.ManualToggle();
+                        //_canSelect = true;
                         break;
                     case 2:
                         _toggleCredits = false;
@@ -122,8 +123,9 @@ public class StartMenuControllerTwo : MonoBehaviour
                 break;
             case 1:
                 // Open settings, pause menu input
-                currentSettings.ManualToggle();
-                _canSelect = false;
+                // REMOVED TEMPORARILY -*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*-*
+                //currentSettings.ManualToggle();
+                //_canSelect = false;
                 break;
             case 2:
                 _toggleCredits = true;
