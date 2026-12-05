@@ -13,10 +13,13 @@ public class SceneIntroOverlay : MonoBehaviour
 
     private Vector2 finalPixelCount;
     private bool isPixelsAtTarget = false;
+
+    public bool hasFinished = false;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        hasFinished = false;
         finalPixelCount = new Vector2(pixelationController.widthPixelation, pixelationController.heightPixelation);
         pixelationController.widthPixelation = 16;
         pixelationController.heightPixelation = 8;
@@ -29,7 +32,8 @@ public class SceneIntroOverlay : MonoBehaviour
     {
         if (overlayImage.color == Color.clear && isPixelsAtTarget)
         {
-            Destroy(gameObject);
+            hasFinished = true;
+            this.gameObject.SetActive(false);
         }
     }
 

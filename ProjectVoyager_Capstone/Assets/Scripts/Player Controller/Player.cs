@@ -22,7 +22,7 @@ public class Player : MonoBehaviour
     [SerializeField] private PlayerAnimation playerAnim;
 
     [SerializeField] private Transform spawnLocation;
-    [SerializeField] private bool disableMovement = false;
+    public bool disableMovement = false;
      // Input actions
     public PlayerInputActions _inputActions;
     public CurrentSettings cs;
