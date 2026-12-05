@@ -45,7 +45,7 @@ public class SceneIntroOverlay : MonoBehaviour
 
     IEnumerator LerpPixels(Vector2 targetPixelCount, float duration)
     {
-        Debug.Log(pixelationController.widthPixelation);
+        //Debug.Log(pixelationController.widthPixelation);
         Vector2 startCount = new Vector2(pixelationController.widthPixelation, pixelationController.heightPixelation);
         float elapsed = 0;
 

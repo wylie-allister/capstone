@@ -70,6 +70,9 @@ public class CurrentSettings : MonoBehaviour
     public void InvertToggle()
     {
         //there's 100% a better way to do this however my meds haven't kicked in
+        //xYes = xTog.isOn;
+        //yYes = yTog.isOn; - I dont wanna mess with it cause that comments hilarious -bc
+        
         if (xTog.isOn)
         {
             xYes = true;

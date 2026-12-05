@@ -20,6 +20,7 @@ public class StartMenuControllerTwo : MonoBehaviour
     [SerializeField] private GameObject canvas4;
 
     [SerializeField] private SceneExitOverlay exitOverlay;
+    [SerializeField] private GameObject audioObject;
     
     private bool _toggleCredits = false;
     private int _currentSelection = 0;
@@ -124,6 +125,7 @@ public class StartMenuControllerTwo : MonoBehaviour
         {
             case 0:
                 //SceneManager.LoadScene(1);
+                audioObject.SetActive(false);
                 exitOverlay.toggle = true;
                 _canSelect = false;
                 
