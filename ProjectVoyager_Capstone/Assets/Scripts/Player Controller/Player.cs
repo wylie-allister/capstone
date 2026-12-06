@@ -28,6 +28,11 @@ public class Player : MonoBehaviour
     public CurrentSettings cs;
     public CharacterInput _exposedInput;
     public InputTiming InputTimings;
+
+    [SerializeField] 
+    private SkinnedMeshRenderer[] playerMeshes;
+
+    private bool _meshToggle = true;
     
     void Start()
     {
@@ -228,5 +233,15 @@ public class Player : MonoBehaviour
 
         // return the inputs only
         return tempInput;
+    }
+
+    public void TogglePlayerMeshVisibility()
+    {
+        _meshToggle = !_meshToggle;
+
+        foreach (SkinnedMeshRenderer renderer in playerMeshes)
+        {
+            renderer.enabled = _meshToggle;
+        }
     }
 }

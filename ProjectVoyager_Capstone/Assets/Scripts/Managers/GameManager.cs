@@ -29,8 +29,10 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        cinemachineCamera.Priority = 10;
         playerReference = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
         playerReference.disableMovement = true;
+        playerReference.TogglePlayerMeshVisibility();
         introDirector.stopped += SwapBackToMainCam;
     }
 
@@ -55,8 +57,6 @@ public class GameManager : MonoBehaviour
             _hasPlayedIntroDirector = true;
             cinemachineCamera.Priority = 10;
         }
-        
-        
     }
 
     private void SwapBackToMainCam(PlayableDirector director)
@@ -65,6 +65,7 @@ public class GameManager : MonoBehaviour
         {
             cinemachineCamera.Priority = 0;
             playerReference.disableMovement = false;
+            playerReference.TogglePlayerMeshVisibility();
         }
             
     }
