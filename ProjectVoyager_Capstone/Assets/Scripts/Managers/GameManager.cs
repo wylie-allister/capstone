@@ -29,6 +29,9 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        if (cinemachineBrain == null || cinemachineCamera == null || introDirector == null || sceneIntroOverlay == null)
+            return;
+        
         cinemachineCamera.Priority = 10;
         playerReference = GameObject.FindGameObjectWithTag("Player").GetComponent<Player>();
         playerReference.disableMovement = true;
@@ -38,6 +41,9 @@ public class GameManager : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (cinemachineBrain == null || cinemachineCamera == null || introDirector == null || sceneIntroOverlay == null)
+            return;
+        
         introDirector.stopped -= SwapBackToMainCam;
     }
 
@@ -48,7 +54,7 @@ public class GameManager : MonoBehaviour
 
     private void HandleIntroDirector()
     {
-        if (introDirector == null)
+        if (cinemachineBrain == null || cinemachineCamera == null || introDirector == null || sceneIntroOverlay == null)
             return;
 
         if (sceneIntroOverlay.hasFinished && !_hasPlayedIntroDirector)

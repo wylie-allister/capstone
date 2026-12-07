@@ -28,7 +28,7 @@ public struct Subtitle
 
 public enum CharacterTag
 {
-    Cheddar,
+    Virtuoso,
     Cream,
     Cookie,
     Jackie,

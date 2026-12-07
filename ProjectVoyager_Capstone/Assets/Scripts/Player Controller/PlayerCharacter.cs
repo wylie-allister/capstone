@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using KinematicCharacterController;
 //using UnityEditor.PackageManager;
@@ -87,19 +88,11 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
     [Header("Killzone")] 
     [SerializeField] private LayerMask killzoneLayer;
 
-    [Header("Instruction Popups")] 
-    [SerializeField] private LayerMask instructionLayer;
     
     [Header("Spawn")]
     public Transform spawnLocation;
-    [SerializeField] private LayerMask spawnRelocationLayer;
-    [SerializeField] private LayerMask warpLayer;
 
-    [Header("BGM")]
-    [SerializeField] private LayerMask bgmLayer;
     
-    [Header("Collectables")]
-    [SerializeField] private LayerMask spaceshipPartLayer;
     
     
     [Header("Wallride Settings")]
@@ -768,11 +761,14 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
 
     private void HandleTriggerOverlaps()
     {
+        // Get collision hits from KCC motor
         int hitCount = motor.CharacterOverlap(motor.TransientPosition, motor.TransientRotation, _overlapResults,
             triggerLayer, QueryTriggerInteraction.Collide);
 
+        // Loop through all hits
         for (int i = 0; i < hitCount; i++)
         {
+            // Get currenb hit
             Collider hit = _overlapResults[i];
 
             // Instructional Popups
@@ -782,14 +778,15 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
                 if (hit.CompareTag("ShipParts"))
                 {
                     MeshRenderer partRenderer = hit.GetComponentInChildren<MeshRenderer>();
-
+                    
                     if (partRenderer.enabled)
                     {
                         collectablesCount++;
                         pn.Spaceship();
                     }
-
+                    
                     partRenderer.enabled = false;
+                    StartCoroutine(WaitToDisable(hit.gameObject));
                 }
                 
                 // Instructional popup 
@@ -817,7 +814,18 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
                 // this comment was too funny to delete ^ -bc :D
                 bgmp.TSMMWKMS();
             }
+
+            if (hit.TryGetComponent<SubtitleEmitter>(out SubtitleEmitter subTrigger))
+            {
+                
+            }
         }
+    }
+
+    IEnumerator WaitToDisable(GameObject obj)
+    {
+        yield return new WaitForSeconds(3.1f);
+        obj.SetActive(false);
     }
 
     private void HandleWallRideRayCasts()

@@ -376,7 +376,7 @@ GameObject:
   - component: {fileID: 382270575}
   - component: {fileID: 382270574}
   m_Layer: 5
-  m_Name: Canvas
+  m_Name: Subtitle Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
