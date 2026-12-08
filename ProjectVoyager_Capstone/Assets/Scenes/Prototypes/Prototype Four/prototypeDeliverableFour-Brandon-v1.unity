@@ -21433,6 +21433,10 @@ PrefabInstance:
       value: -15
       objectReference: {fileID: 0}
     - target: {fileID: 5834244066087921406, guid: 150e26ea854129849b4d94419ee44e3a, type: 3}
+      propertyPath: gravityDampening
+      value: 0.52
+      objectReference: {fileID: 0}
+    - target: {fileID: 5834244066087921406, guid: 150e26ea854129849b4d94419ee44e3a, type: 3}
       propertyPath: wallrideDuration
       value: 1.2
       objectReference: {fileID: 0}
@@ -31908,6 +31912,59 @@ ParticleSystem:
         m_PostInfinity: 2
         m_RotationOrder: 4
     vectorLabel1_3: W
+--- !u!1 &1564662635
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1564662637}
+  - component: {fileID: 1564662636}
+  m_Layer: 0
+  m_Name: WallCollider
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!65 &1564662636
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1564662635}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 12.232046, y: 3.744175, z: 2.7589273}
+  m_Center: {x: 1.7232037, y: -0.3770833, z: -0.87946045}
+--- !u!4 &1564662637
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1564662635}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0.12020172, z: -0, w: 0.9927495}
+  m_LocalPosition: {x: 0.38454723, y: 6.5331135, z: 108.78649}
+  m_LocalScale: {x: 2.0695, y: 2.0694997, z: 2.0694997}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: -13.808, z: 0}
 --- !u!1001 &1568440218
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -38801,9 +38858,9 @@ MonoBehaviour:
         z: 7.1353364
       Rotation:
         value:
-          x: -0.007749745
+          x: -0.0077497438
           y: 0.608971
-          z: 0.037665945
+          z: 0.03766594
           w: 0.79225975
     - Position:
         x: 66.4
@@ -38891,9 +38948,9 @@ MonoBehaviour:
         z: 14.684345
       Rotation:
         value:
-          x: -0.062511496
+          x: -0.06251149
           y: -0.37304604
-          z: 0.000716275
+          z: 0.00071628
           w: 0.92570436
     - Position:
         x: 6.3
@@ -50803,4 +50860,5 @@ SceneRoots:
   - {fileID: 1819643243}
   - {fileID: 1718728178}
   - {fileID: 1778609094}
+  - {fileID: 1564662637}
   - {fileID: 1510934294}

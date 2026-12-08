@@ -102,6 +102,8 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
     [SerializeField] private float wallrideStickForce = 15.0f;
     [SerializeField] private float wallrideDuration = 1.5f;
     [SerializeField] private float wallDetectionRange = 0.8f;
+    [Range(0.0f, 1.0f)]
+    [SerializeField] private float gravityDampening = 0.0f;
     
     [Header("Exposed Debug Vars")] 
     public Vector3 PlayerVelocity;
@@ -530,13 +532,13 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
         // Get vertical speed component of the current velocity vector
         float verticalSpeed = Vector3.Dot(currentVelocity, motor.CharacterUp * 0.5f);
 
-        float targetVerticalSpeed = -wallrideSpeed;
+        float targetVerticalSpeed = -wallrideSpeed * (1.0f - gravityDampening);
 
         // Calc new vertical speed based on target speed
         float newVerticalSpeed = Mathf.MoveTowards(
             verticalSpeed,
             targetVerticalSpeed,
-            Mathf.Abs(wallrideGravity) * deltaTime
+            Mathf.Abs(wallrideGravity) * (1.0f - gravityDampening) *  deltaTime
         );
 
         // Apply desired vertical speed to player
