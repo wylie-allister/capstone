@@ -1,3 +1,4 @@
+using Unity.Cinemachine;
 using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -20,14 +21,14 @@ public class PlayerCamera : MonoBehaviour
     private float _currentSensitivity;
     public bool isGamepadActive = false;
     public float fov;
-    private Camera _camera;
+    private CinemachineCamera _camera;
 
     float curInputX;
     float curInputY;
     public void Initialize(Transform target)
     {
-        _camera = GetComponentInChildren<Camera>();
-        fov = _camera.fieldOfView;
+        _camera = GetComponentInChildren<CinemachineCamera>();
+        fov = _camera.Lens.FieldOfView;
         
         settings = GameObject.Find("SettingsHandler").GetComponent<CurrentSettings>();
         // Set camera position and rotation to given camera target
@@ -63,7 +64,7 @@ public class PlayerCamera : MonoBehaviour
     public void UpdateRotation(CameraInput input)
     {
 
-        _camera.fieldOfView = fov;
+        _camera.Lens.FieldOfView = fov;
         
         //added these here as well to update sensitivity if changed in settings :)
         sensitivity = settings.sett.cameraSensitivity;

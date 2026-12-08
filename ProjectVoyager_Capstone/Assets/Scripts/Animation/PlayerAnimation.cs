@@ -9,22 +9,18 @@ public class PlayerAnimation : MonoBehaviour
     [SerializeField] 
     private Animator _legAnimator;
 
+    public bool hasBat = false;
+
+    public GameObject handBat;
     
     void Start()
     {
-        
+        handBat.SetActive(false);
     }
 
     // Update is called once per frame
     void Update()
     {
-        #if UNITY_EDITOR
-
-        if (Keyboard.current.digit0Key.wasPressedThisFrame)
-        {
-            _armAnimator.SetTrigger("Debug");
-        }
-        #endif
 
 
     }
@@ -33,6 +29,13 @@ public class PlayerAnimation : MonoBehaviour
     {
         _armAnimator.SetTrigger("Sliding");
         _legAnimator.SetTrigger("Sliding");
+    }
+
+    public void ToggleBat()
+    {
+        hasBat = !hasBat;
+        _armAnimator.SetBool("hasBat", hasBat);
+        handBat.SetActive(hasBat);
     }
 
 }

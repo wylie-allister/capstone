@@ -12,6 +12,7 @@ TagManager:
   - Playstation
   - XBOX
   - PC
+  - Exit
   layers:
   - Default
   - TransparentFX

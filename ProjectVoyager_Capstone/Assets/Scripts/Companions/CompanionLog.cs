@@ -22,6 +22,7 @@ public class CompanionLog : MonoBehaviour
     public GameObject[] companionList;
     int comp = 0;
     int stopRoll;
+    private bool _prototypeFourDebugToggle = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -50,7 +51,7 @@ public class CompanionLog : MonoBehaviour
     void Update()
     {
         HandleCompanions();
-        CompSwap();
+        //CompSwap();
         if (comp != 0 && hasTestComp == true)
         {
             isHoldingTestCompanion = false;
@@ -67,12 +68,14 @@ public class CompanionLog : MonoBehaviour
     {
         var input = _inputActions.Gameplay;
 
-        if (canPickupCompanion == true && input.Interact.WasPressedThisFrame())
+        if (canPickupCompanion == true && input.Interact.WasPressedThisFrame() && _prototypeFourDebugToggle)
         {
+            GetComponent<PlayerAnimation>().ToggleBat();
             companionList[0].SetActive(true);
             lastInteracted.SetActive(false);
             isHoldingTestCompanion = true;
             hasTestComp = true;
+            _prototypeFourDebugToggle = false;
         }
         tmp.text = ($"Luck: {tComp.luck} \n Skill: {tComp.skill} \n Will: {tComp.will}");
     }

@@ -40,9 +40,9 @@ public class SceneIntroOverlay : MonoBehaviour
     void HandleSceneEntryOverlay()
     {
         if (pixelationController != null)
-            StartCoroutine(LerpPixels(finalPixelCount, 1.25f));
+            StartCoroutine(LerpPixels(finalPixelCount, 3.12f));
         
-        StartCoroutine(LerpOverlayColor(Color.clear, 1.5f));
+        StartCoroutine(LerpOverlayColor(Color.clear, 2.75f));
         
 
     }

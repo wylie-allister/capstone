@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Playables;
@@ -16,8 +17,17 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private CinemachineCamera cinemachineCamera;
     [SerializeField] private CinemachineBrain cinemachineBrain;
+    [SerializeField] private TextMeshProUGUI collectablesText;
+
+    [SerializeField] private GameObject[] shippartIndicators;
+
+    private PlayerCharacter _playerCharacter;
 
     private bool _hasPlayedIntroDirector = false;
+    private bool _displayCollectableText = false;
+    private int _indicatorsDisplayed = 0;
+
+    [SerializeField] private Canvas endCanvas;
 
     private void Awake()
     {
@@ -29,6 +39,13 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        endCanvas.enabled = false;
+        _playerCharacter = playerReference.GetComponentInChildren<PlayerCharacter>();
+        _displayCollectableText = false;
+        
+        foreach (GameObject indicator in shippartIndicators)
+            indicator.SetActive(false);
+        
         if (cinemachineBrain == null || cinemachineCamera == null || introDirector == null || sceneIntroOverlay == null)
             return;
         
@@ -50,6 +67,9 @@ public class GameManager : MonoBehaviour
     private void Update()
     {
         HandleIntroDirector();
+        collectablesText.text = _displayCollectableText ? $"Spaceship Parts Collected: {_playerCharacter.collectablesCount} / 4" : "";
+
+        HandlePartIndicators();
     }
 
     private void HandleIntroDirector()
@@ -71,9 +91,28 @@ public class GameManager : MonoBehaviour
         {
             cinemachineCamera.Priority = 0;
             playerReference.disableMovement = false;
+            _displayCollectableText = true;
             playerReference.TogglePlayerMeshVisibility();
         }
             
+    }
+
+    private void HandlePartIndicators()
+    {
+        for (int i = 0; i < shippartIndicators.Length; i++)
+        {
+            if (i <= _playerCharacter.collectablesCount - 1)
+            {
+                shippartIndicators[i].SetActive(true);
+            }
+        }
+    }
+
+    public void TriggerEnd()
+    {
+        playerReference.TogglePlayerMeshVisibility();
+        playerReference.disableMovement = true;
+        endCanvas.enabled = true;
     }
 
 }

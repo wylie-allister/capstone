@@ -817,9 +817,9 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
                 bgmp.TSMMWKMS();
             }
 
-            if (hit.TryGetComponent<SubtitleEmitter>(out SubtitleEmitter subTrigger))
+            if (hit.CompareTag("Exit") && collectablesCount == 4)
             {
-                
+                GameManager.instance.TriggerEnd();
             }
         }
     }
