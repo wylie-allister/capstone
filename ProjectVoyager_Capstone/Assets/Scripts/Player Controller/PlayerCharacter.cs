@@ -1,6 +1,7 @@
+using System.Collections;
 using UnityEngine;
 using KinematicCharacterController;
-using UnityEditor.PackageManager;
+//using UnityEditor.PackageManager;
 
 // Types of chrouch input
 public enum CrouchInput
@@ -81,21 +82,18 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
     [SerializeField] private float dashForce = 7.0f;
     //[SerializeField] private float dashDelay = 2.0f;
 
+    [Header("Trigger Layer")]
+    [SerializeField] private LayerMask triggerLayer;
+    
     [Header("Killzone")] 
     [SerializeField] private LayerMask killzoneLayer;
 
-    [Header("Instruction Popups")] 
-    [SerializeField] private LayerMask instructionLayer;
     
     [Header("Spawn")]
     public Transform spawnLocation;
-    [SerializeField] private LayerMask spawnRelocationLayer;
 
-    [Header("BGM")]
-    [SerializeField] private LayerMask bgmLayer;
     
-    [Header("Collectables")]
-    [SerializeField] private LayerMask spaceshipPartLayer;
+    
     
     [Header("Wallride Settings")]
     [SerializeField] private float wallrideGravity = -15.0f;
@@ -104,10 +102,14 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
     [SerializeField] private float wallrideStickForce = 15.0f;
     [SerializeField] private float wallrideDuration = 1.5f;
     [SerializeField] private float wallDetectionRange = 0.8f;
+    [Range(0.0f, 1.0f)]
+    [SerializeField] private float gravityDampening = 0.0f;
     
     [Header("Exposed Debug Vars")] 
     public Vector3 PlayerVelocity;
     [SerializeField] private bool _toggleDebugBoxes = false;
+
+    [SerializeField] private DashEffectController dashEffectController;
 
     private CharacterState _state;
     private CharacterState _tempState;
@@ -120,7 +122,7 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
     private bool _requestedCrouch;
     private bool _requestedCrouchInAir;
     private bool _requestedWallride;
-    private bool _crouchPressed;
+    private bool _canSlide;
     
     // Dash
     private bool _requestedDash;
@@ -142,6 +144,7 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
     private bool _ungroundedDueToJump;
 
     private Collider[] _uncrouchOverlapResults;
+    private Collider[] _overlapResults = new Collider[16];
 
     private CharacterInput _debuginput;
     public float debugspeedmod = 1.0f;
@@ -209,7 +212,6 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
             CrouchInput.UnCrouch => false
         };
 
-        _crouchPressed = _requestedCrouch && !wasRequestingCrouch;
 
         // if we havent crouched and want to, toggle based on air state
         if (_requestedCrouch && !wasRequestingCrouch)
@@ -418,9 +420,9 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
         Vector3 groundedMovement = motor.GetDirectionTangentToSurface(direction: _requestedMovement,
             surfaceNormal: motor.GroundingStatus.GroundNormal) * _requestedMovement.magnitude;
 
-            
-        // Handle slide velocity if we are request slide while on ground
-        HandleSlideVelocity(ref currentVelocity, groundedMovement, deltaTime);
+        if (_canSlide)
+            // Handle slide velocity if we are request slide while on ground
+            HandleSlideVelocity(ref currentVelocity, groundedMovement, deltaTime);
         
         // Standing / Crouching movement
         if (_state.Stance is Stance.Stand or Stance.Crouch)
@@ -447,7 +449,6 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
         }
     }
 
-    // TODO: readd timer for dashing / stamina system - latter of which is unpreferred
     public void HandleDashRequest(ref Vector3 currentVelocity, float deltaTime)
     {
         if (_requestedDash)
@@ -456,6 +457,8 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
             _requestedCrouch = false;
             _requestedCrouchInAir = false;
             motor.ForceUnground(time:0f);
+            
+            dashEffectController.TriggerContrast();
             
             float currentForwardSpeed = Vector3.Dot(currentVelocity, motor.CharacterForward);
             float targetForwardSpeed = Mathf.Max(currentForwardSpeed, dashForce);
@@ -529,13 +532,13 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
         // Get vertical speed component of the current velocity vector
         float verticalSpeed = Vector3.Dot(currentVelocity, motor.CharacterUp * 0.5f);
 
-        float targetVerticalSpeed = -wallrideSpeed;
+        float targetVerticalSpeed = -wallrideSpeed * (1.0f - gravityDampening);
 
         // Calc new vertical speed based on target speed
         float newVerticalSpeed = Mathf.MoveTowards(
             verticalSpeed,
             targetVerticalSpeed,
-            Mathf.Abs(wallrideGravity) * deltaTime
+            Mathf.Abs(wallrideGravity) * (1.0f - gravityDampening) *  deltaTime
         );
 
         // Apply desired vertical speed to player
@@ -580,33 +583,34 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
     {
         bool moving = movement.sqrMagnitude > 0.0f;
         bool crouching = _state.Stance is Stance.Crouch;
-
-        if (moving && crouching && _crouchPressed)
+        bool wasStanding = _lastState.Stance is Stance.Stand;
+        bool wasInAir = _lastState.Grounded;
+                
+        if (moving && crouching && (wasStanding || wasInAir) && _canSlide)
         {
             _state.Stance = Stance.Slide;
 
-            if (_lastState.Grounded)
+            if (wasInAir)
             {
-                currentVel = Vector3.ProjectOnPlane(
-                    _lastState.Velocity,
-                    motor.GroundingStatus.GroundNormal);
+                currentVel =
+                    Vector3.ProjectOnPlane(_lastState.Velocity, motor.GroundingStatus.GroundNormal);
             }
 
-            float effectiveSlideStartSpeed = slideStartSpeed;
 
+            float effectiveSlideStartSpeed = slideStartSpeed;
+            
             if (!_lastState.Grounded && !_requestedCrouchInAir)
             {
                 effectiveSlideStartSpeed = 0.0f;
                 _requestedCrouchInAir = false;
             }
-
+                    
             float slideSpeed = Mathf.Max(effectiveSlideStartSpeed, currentVel.magnitude);
-
             currentVel = motor.GetDirectionTangentToSurface(
                 direction: currentVel,
                 surfaceNormal: motor.GroundingStatus.GroundNormal) * slideSpeed;
-            
-            _crouchPressed = false;
+
+            _canSlide = false;
         }
     }
     
@@ -617,7 +621,7 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
         // Crouch
         if (_requestedCrouch && _state.Stance is Stance.Stand)
         {
-            //Debug.Log("BEFORECHARUPDATE STANCE TO CROUCH");
+            _canSlide = true;
             _state.Stance = Stance.Crouch;
             motor.SetCapsuleDimensions(radius: motor.Capsule.radius, height: crouchHeight,
                 yOffset: crouchHeight * 0.5f);
@@ -628,7 +632,6 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
     {
         if (!motor.GroundingStatus.IsStableOnGround && _state.Stance is Stance.Slide)
         {
-            //Debug.Log("POSTGROUNDUPDATE STANCE TO CROUCH");
             _state.Stance = Stance.Stand;
         }
     }
@@ -675,10 +678,14 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
             _canWallJump = false;
         }
         
+        // Trigger checks
         HandleKillzone();
-        HandleSpawnRelocators();
-        HandleBGM();
-        HandleSpaceshipParts();
+        //HandleSpawnRelocators();
+        //HandleBGM();
+        //HandleSpaceshipParts();
+        //HandleSpawnWarp();
+
+        HandleTriggerOverlaps();
         
         // update last state to store char state snapshot at beginning of this update cycle
         _lastState = _tempState;
@@ -744,7 +751,7 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
     
     private void HandleKillzone()
     {
-        HandleInstructionPopUp();
+        //HandleInstructionPopUp();
         //Debug.DrawRay(transform.position, motor.CharacterUp * -1, Color.red);
         if (Physics.Raycast(transform.position, motor.CharacterUp * -1, 0.4f, killzoneLayer))
         {
@@ -752,72 +759,75 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
             SetPosition(spawnLocation.position);
         }
     }
+    
 
-    private void HandleInstructionPopUp()
+    private void HandleTriggerOverlaps()
     {
-        if (Physics.Raycast(transform.position, motor.CharacterForward, out var hit, 0.5f, instructionLayer, QueryTriggerInteraction.Collide))
+        // Get collision hits from KCC motor
+        int hitCount = motor.CharacterOverlap(motor.TransientPosition, motor.TransientRotation, _overlapResults,
+            triggerLayer, QueryTriggerInteraction.Collide);
+
+        // Loop through all hits
+        for (int i = 0; i < hitCount; i++)
         {
-            InstructionPopup popup;
-            if (!hit.transform.gameObject.TryGetComponent<InstructionPopup>(out popup))
+            // Get currenb hit
+            Collider hit = _overlapResults[i];
+
+            // Instructional Popups
+            if (hit.TryGetComponent<InstructionPopup>(out InstructionPopup popup))
             {
-                return;
+                // Ship parts popup
+                if (hit.CompareTag("ShipParts"))
+                {
+                    MeshRenderer partRenderer = hit.GetComponentInChildren<MeshRenderer>();
+                    
+                    if (partRenderer.enabled)
+                    {
+                        collectablesCount++;
+                        pn.Spaceship();
+                    }
+                    
+                    partRenderer.enabled = false;
+                    StartCoroutine(WaitToDisable(hit.gameObject));
+                }
+                
+                // Instructional popup 
+                if (!popup.isDisplayed)
+                    popup.Display();
             }
-        
-            if (!popup.isDisplayed)
+
+            // Spawn relocators
+            if (hit.TryGetComponent<SpawnZone>(out SpawnZone spawnZone))
             {
-                popup.Display();
+                spawnLocation.position = spawnZone.spawnPosition;
+            }
+
+            // Warp to Start
+            if (hit.TryGetComponent<WarpToStart>(out WarpToStart startWarp))
+            {
+                spawnLocation.position = startWarp.startSpawn.position;
+                SetPosition(spawnLocation.position);
             }
             
+            // Background music
+            if (hit.TryGetComponent<BGMParams>(out BGMParams bgmp))
+            {
+                //couldn't think of a good name for this so its just "this shit makes me want to kill myself" fyi
+                // this comment was too funny to delete ^ -bc :D
+                bgmp.TSMMWKMS();
+            }
+
+            if (hit.CompareTag("Exit") && collectablesCount == 4)
+            {
+                GameManager.instance.TriggerEnd();
+            }
         }
     }
 
-    private void HandleSpawnRelocators()
+    IEnumerator WaitToDisable(GameObject obj)
     {
-        if (Physics.Raycast(transform.position, motor.CharacterForward, 1.5f, spawnRelocationLayer, QueryTriggerInteraction.Collide))
-        {
-            //Debug.Log("Spawn Updated");
-            spawnLocation.position = transform.position;
-
-        }
-    }
-
-    private void HandleBGM()
-    {
-        if (Physics.Raycast(transform.position, motor.CharacterForward, out var hit, 1.5f, bgmLayer, QueryTriggerInteraction.Collide))
-        {
-            BGMParams bgmp;
-            if (!hit.transform.gameObject.TryGetComponent<BGMParams>(out bgmp))
-            {
-                return;
-            }
-
-            //couldn't think of a good name for this so its just "this shit makes me want to kill myself" fyi
-            bgmp.TSMMWKMS();
-        }
-    }
-
-    // Debug - delete this as soon as possible :-D bc
-    private void HandleSpaceshipParts()
-    {
-        if (Physics.Raycast(transform.position, motor.CharacterForward, out var hit, 1.5f, spaceshipPartLayer,
-                QueryTriggerInteraction.Collide))
-        {
-            InstructionPopup popup;
-            collectablesCount++;
-            
-            if (!hit.transform.gameObject.TryGetComponent<InstructionPopup>(out popup))
-            {
-                return;
-            }
-
-            if (!popup.isDisplayed)
-            {
-                popup.Display(destroyGameObject: true);
-            }
-            
-            hit.transform.gameObject.GetComponentInChildren<MeshRenderer>().enabled = false;
-            
-        }
+        yield return new WaitForSeconds(3.1f);
+        obj.SetActive(false);
     }
 
     private void HandleWallRideRayCasts()
@@ -851,8 +861,11 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
     #if UNITY_EDITOR
     void OnGUI()
     {
+        /*
         if (!_toggleDebugBoxes)
             return;
+        GUILayout.Box($"canSlide: {_canSlide}");
+        
         GUILayout.Box($"Wallride Debug\n" +
                       $"requestedWallride: {_requestedWallride}\n" +
                       $"requestedWallJump: {_requestedWallJump}\n" +
@@ -862,7 +875,7 @@ public class PlayerCharacter : MonoBehaviour, ICharacterController
                       $"wallRideTimer: {_wallrideTimer}\n" +
                       $"wallRideWalls: {_wallrideWallsPresent}\n" +
                       $"currentStance: {_state.Stance}");
-        
+        */
        // GUILayout.Box($"Character Input Debug\n $"Wallride: {_debuginput.WallRide}");
     }
     #endif

@@ -1,22 +1,28 @@
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Video;
 
 public class SceneExitOverlay : MonoBehaviour
 {
     [SerializeField] 
     private Image overlayImage;
 
+    [SerializeField]
+    private VideoPlayer videoPlayer;
+
+    [SerializeField]
+    private Canvas uiCanvas;
+
     public bool toggle = false;
 
     public bool hasFinished = false;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     void Start()
     {
-        
+        uiCanvas.enabled = false;
     }
 
-    // Update is called once per frame
     void Update()
     {
         if (toggle)
@@ -28,9 +34,20 @@ public class SceneExitOverlay : MonoBehaviour
 
     void HandleSceneExitOverlay()
     {
+        StartCoroutine(PlayVideoThenFade());
+    }
+
+    IEnumerator PlayVideoThenFade()
+    {
+        uiCanvas.enabled = true;
+        videoPlayer.Play();
+
+        yield return new WaitUntil(() => videoPlayer.isPlaying);
+        yield return new WaitUntil(() => !videoPlayer.isPlaying);
+
         StartCoroutine(LerpOverlayColor(Color.black, 1.5f));
     }
-    
+
     IEnumerator LerpOverlayColor(Color targColor, float duration)
     {
         Color startColor = overlayImage.color;
@@ -41,7 +58,7 @@ public class SceneExitOverlay : MonoBehaviour
             elapsed += Time.deltaTime;
 
             float transition = Mathf.Clamp01(elapsed / duration);
-            
+
             overlayImage.color = Color.Lerp(startColor, targColor, transition);
             yield return null;
         }

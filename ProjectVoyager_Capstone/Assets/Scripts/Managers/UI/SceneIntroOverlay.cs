@@ -13,10 +13,13 @@ public class SceneIntroOverlay : MonoBehaviour
 
     private Vector2 finalPixelCount;
     private bool isPixelsAtTarget = false;
+
+    public bool hasFinished = false;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        hasFinished = false;
         finalPixelCount = new Vector2(pixelationController.widthPixelation, pixelationController.heightPixelation);
         pixelationController.widthPixelation = 16;
         pixelationController.heightPixelation = 8;
@@ -29,23 +32,24 @@ public class SceneIntroOverlay : MonoBehaviour
     {
         if (overlayImage.color == Color.clear && isPixelsAtTarget)
         {
-            Destroy(gameObject);
+            hasFinished = true;
+            this.gameObject.SetActive(false);
         }
     }
 
     void HandleSceneEntryOverlay()
     {
         if (pixelationController != null)
-            StartCoroutine(LerpPixels(finalPixelCount, 1.25f));
+            StartCoroutine(LerpPixels(finalPixelCount, 3.12f));
         
-        StartCoroutine(LerpOverlayColor(Color.clear, 1.5f));
+        StartCoroutine(LerpOverlayColor(Color.clear, 2.75f));
         
 
     }
 
     IEnumerator LerpPixels(Vector2 targetPixelCount, float duration)
     {
-        Debug.Log(pixelationController.widthPixelation);
+        //Debug.Log(pixelationController.widthPixelation);
         Vector2 startCount = new Vector2(pixelationController.widthPixelation, pixelationController.heightPixelation);
         float elapsed = 0;
 
